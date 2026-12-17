@@ -30,7 +30,11 @@ Aplikasi web statis berbasis peramban (*client-side*, tanpa backend/database/log
 
 ## Tangkapan Layar
 
-> *Ganti bagian ini dengan gambar tangkapan layar aplikasi Anda (simpan di folder proyek, misalnya `screenshot.png`), lalu hapus tanda komentar HTML di bawah.*
+> ![Tangkapan Layar 1](<Screenshot 2026-12-18 003447.png>)
+
+![Tangkapan Layar 2](<Screenshot 2026-12-18 004958.png>)
+
+![Tangkapan Layar 3](<Screenshot 2026-12-18 011324.png>)
 
 <!-- ![Tangkapan Layar Aplikasi](screenshot.png) -->
 
