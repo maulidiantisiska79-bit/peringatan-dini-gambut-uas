@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peringatan Dini Kebakaran Gambut — Proyeksi 4 Langkah</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1>Sistem Peringatan Dini Kebakaran Gambut (4 Langkah)</h1>
+      <p class="subtitle">Lahan Gambut Sabangau, Kalimantan Tengah • Konsep NIM Digit Akhir 1 (Pengelola / BPBD)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Banner Peringatan Level Tertinggi Proyeksi 4 Langkah -->
+    <section id="alert-banner" class="alert-banner">
+      <div id="alert-badge" class="badge">MEMUAT...</div>
+      <div>
+        <h2 id="alert-title">Menghitung status risiko 4 langkah ke depan...</h2>
+        <p id="alert-recommendation">Mohon tunggu sebentar saat data sensor diproses.</p>
+      </div>
+    </section>
+
+    <!-- Linimasa 4 Langkah ke Depan -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Linimasa Peringatan Dini (h = 1 s.d. 4 Langkah ke Depan)</h2>
+        <span id="proj-method-label" class="pill">Metode: Regresi Linier (N = 14)</span>
+      </div>
+      <div id="forecast-timeline" class="timeline-grid"></div>
+      <p id="proj-rationale" class="helper-text"></p>
+    </section>
+
+    <!-- W1 & W2: Grafik Deret Waktu, Titik Hilang, dan Imputasi -->
+    <section class="card">
+      <div class="section-head">
+        <h2>W1 & W2: Data Sensor, Titik Hilang, dan Imputasi</h2>
+        <div class="controls">
+          <label for="var-select">Variabel:</label>
+          <select id="var-select">
+            <option value="Water Table">Water Table (Muka Air Tanah, m)</option>
+            <option value="Soil Moisture">Soil Moisture (Kelembapan Tanah)</option>
+            <option value="Rainfall">Rainfall (Curah Hujan)</option>
+            <option value="Temperature">Temperature (Suhu)</option>
+          </select>
+
+          <label for="imp-select">Metode Imputasi:</label>
+          <select id="imp-select">
+            <option value="linear">Interpolasi Linier</option>
+            <option value="moving">Rata-rata Bergerak (Moving Average)</option>
+          </select>
+        </div>
+      </div>
+      <p class="helper-text">
+        Titik merah menunjukkan data sensor yang hilang pada dataset asli. Garis putus-putus menunjukkan hasil imputasi.
+      </p>
+      <div class="chart-box">
+        <canvas id="mainChart"></canvas>
+      </div>
+      <div id="missing-summary" class="summary-strip"></div>
+    </section>
+
+    <!-- W3: Evaluasi Imputasi (~10% Disembunyikan Acak) -->
+    <section class="card">
+      <div class="section-head">
+        <h2>W3: Evaluasi Imputasi (Uji ~10% Data Tersembunyi)</h2>
+        <button id="re-eval-btn" type="button" class="btn">Ulangi Sampling 10%</button>
+      </div>
+      <p class="helper-text">
+        Sekitar 10% nilai valid disembunyikan sementara secara acak lalu diimputasi untuk menghitung RMSE dan MAPE.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Variabel</th>
+              <th>Metode</th>
+              <th>Jumlah Uji (n)</th>
+              <th>RMSE</th>
+              <th>MAPE (%)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="eval-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- W5: Aturan Klasifikasi Risiko & Rekomendasi Tindakan -->
+    <section class="card">
+      <h2>W5: Aturan Klasifikasi Risiko & Rekomendasi Tindakan</h2>
+      <p class="helper-text">
+        Mengacu pada ambang kritis muka air tanah <strong>-0,4 m</strong> (PP No. 57 Tahun 2016) yang dikombinasikan dengan kelembapan tanah dan curah hujan agar transparan dan dapat ditindaklanjuti.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kelas Risiko</th>
+              <th>Aturan Klasifikasi</th>
+              <th>Rekomendasi Tindakan (Pengelola / BPBD)</th>
+            </tr>
+          </thead>
+          <tbody id="rules-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- W1 Tabel Data -->
+    <section class="card">
+      <h2>W1: Tabel Data Sensor (192 Hari Pengamatan)</h2>
+      <p class="helper-text">Sel bertanda <em>Kosong</em> menandakan data sensor terputus/hilang pada dataset asli.</p>
+      <div class="table-wrap scroll-y">
+        <table>
+          <thead>
+            <tr>
+              <th>Hari (day-)</th>
+              <th>Temperature</th>
+              <th>Water Table</th>
+              <th>Soil Moisture</th>
+              <th>Rainfall</th>
+            </tr>
+          </thead>
+          <tbody id="data-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- W6: Metodologi dan Keterbatasan (>= 150 kata) -->
+    <section id="methodology" class="card">
+      <h2>W6: Metodologi dan Keterbatasan</h2>
+      <div id="methodology-text" class="prose">
+        <p>
+          Aplikasi web ini dikembangkan sebagai sistem informasi peringatan dini kebakaran lahan gambut berbasis peramban (client-side) menggunakan dataset bersama <strong>sabangau_sample_2.csv</strong> yang memuat 192 pengamatan harian di kawasan gambut Sabangau, Kalimantan Tengah, dengan beberapa kekosongan data alami akibat terputusnya sensor. Seluruh proses pembersihan format angka desimal koma, deteksi data hilang, imputasi, evaluasi akurasi, proyeksi empat langkah ke depan, dan klasifikasi risiko dijalankan langsung di sisi pengguna tanpa server maupun basis data terpusat.
+        </p>
+        <p>
+          Pada tahap imputasi, diterapkan interpolasi linier sebagai metode dasar yang menghubungkan titik valid sebelum dan sesudah data kosong, serta metode rata-rata bergerak di sekitar titik kosong sebagai pembanding. Untuk mengevaluasi akurasi imputasi, sekitar sepuluh persen nilai yang tersedia disembunyikan secara acak dan diuji menggunakan metrik RMSE dan MAPE. Proyeksi muka air tanah untuk empat langkah ke depan (h = 4) dilakukan dengan regresi linier sederhana dari N = 14 pengamatan terakhir karena mudah diinterpretasikan untuk membaca arah perubahan jangka sangat pendek. Klasifikasi risiko dibagi menjadi empat kelas (Rendah, Sedang, Tinggi, Ekstrem) dengan menjadikan ambang muka air tanah -0,4 meter sebagai acuan utama sesuai regulasi perlindungan ekosistem gambut, disertai pertimbangan kelembapan tanah dan curah hujan.
+        </p>
+        <p>
+          Asumsi utama model ini adalah pola jangka pendek pada data sampel mewakili dinamika lokal dan tidak terjadi perubahan cuaca ekstrem mendadak di luar tren data. Keterbatasan aplikasi meliputi jumlah sampel terbatas (192 hari), penyederhanaan model statistik dibanding model deret waktu lanjut maupun indeks kerentanan gambut penuh, serta ketergantungan pada kualitas sensor lapangan. <strong>Pernyataan penting: aplikasi ini merupakan prototipe akademik untuk keperluan pembelajaran dan bukan alat peringatan dini resmi dari instansi berwenang.</strong>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

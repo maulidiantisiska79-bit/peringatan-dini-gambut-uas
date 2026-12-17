@@ -1,0 +1,279 @@
+:root {
+  --bg: #f4f6f5;
+  --card: #ffffff;
+  --text: #1b2420;
+  --muted: #5c6b64;
+  --border: #dde4e0;
+  --primary: #14532d;
+  --low: #15803d;
+  --low-bg: #dcfce7;
+  --med: #b45309;
+  --med-bg: #fef3c7;
+  --high: #c2410c;
+  --high-bg: #ffedd5;
+  --ext: #b91c1c;
+  --ext-bg: #fee2e2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.topbar {
+  background: var(--primary);
+  color: #fff;
+  padding: 20px 0;
+}
+
+.topbar h1 {
+  margin: 0 0 6px;
+  font-size: 1.45rem;
+}
+
+.subtitle {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.section-head h2,
+.card > h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+select,
+.btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  background: #fff;
+  color: var(--text);
+}
+
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.92;
+}
+
+.alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 16px;
+  border: 1px solid transparent;
+}
+
+.alert-banner h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+.alert-banner p {
+  margin: 0;
+}
+
+.badge {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.level-Rendah {
+  background: var(--low-bg);
+  color: var(--low);
+  border-color: #86efac;
+}
+
+.level-Sedang {
+  background: var(--med-bg);
+  color: var(--med);
+  border-color: #fcd34d;
+}
+
+.level-Tinggi {
+  background: var(--high-bg);
+  color: var(--high);
+  border-color: #fdba74;
+}
+
+.level-Ekstrem {
+  background: var(--ext-bg);
+  color: var(--ext);
+  border-color: #fca5a5;
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.step-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fafcfb;
+}
+
+.step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.step-day {
+  font-weight: 700;
+}
+
+.step-wt {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 6px 0;
+}
+
+.step-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.step-action {
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+.chart-box {
+  position: relative;
+  height: 340px;
+  margin-top: 10px;
+}
+
+.helper-text {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 4px 0 10px;
+}
+
+.pill {
+  background: #eef3f0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+.summary-strip {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+.scroll-y {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  background: #f8faf9;
+  position: sticky;
+  top: 0;
+}
+
+.missing-cell {
+  color: var(--ext);
+  font-weight: 600;
+}
+
+.prose p {
+  margin: 0 0 12px;
+}
+
+@media (max-width: 900px) {
+  .timeline-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .timeline-grid {
+    grid-template-columns: 1fr;
+  }
+  .alert-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .chart-box {
+    height: 260px;
+  }
+}
