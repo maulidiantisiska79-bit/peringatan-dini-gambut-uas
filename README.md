@@ -36,8 +36,6 @@ Aplikasi web statis berbasis peramban (*client-side*, tanpa backend/database/log
 
 ![Tangkapan Layar 3](<Screenshot 2026-12-18 011324.png>)
 
-<!-- ![Tangkapan Layar Aplikasi](screenshot.png) -->
-
 ---
 
 ## Cara Menjalankan di Lokal
